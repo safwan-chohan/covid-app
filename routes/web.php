@@ -57,3 +57,27 @@ Route::get('/patient/appointments', [PatientController::class, 'myAppointments']
 Route::get('/my-results', [PatientController::class, 'myResults'])
     ->name('patient.myResults')
     ->middleware('auth');
+Route::post('/admin/hospital/approve/{id}', [AdminController::class, 'approveHospital'])
+    ->name('hospital.approve')
+    ->middleware('auth');
+
+Route::post('/admin/hospital/reject/{id}', [AdminController::class, 'rejectHospital'])
+    ->name('hospital.reject')
+    ->middleware('auth');
+
+    // ✅ Admin Hospital Approval Routes
+Route::post('/admin/hospital/approve/{id}', [AdminController::class, 'approveHospital'])
+    ->name('admin.hospital.approve')
+    ->middleware('auth');
+
+Route::post('/admin/hospital/reject/{id}', [AdminController::class, 'rejectHospital'])
+    ->name('admin.hospital.reject')
+    ->middleware('auth');
+// Hospital approve/reject appointment
+Route::post('/hospital/appointment/approve/{id}', [HospitalController::class, 'approve'])
+    ->name('hospital.approve')
+    ->middleware('auth');
+
+Route::post('/hospital/appointment/reject/{id}', [HospitalController::class, 'reject'])
+    ->name('hospital.reject')
+    ->middleware('auth');
